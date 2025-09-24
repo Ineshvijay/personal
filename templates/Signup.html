@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | AIStudyNotes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Sign.css">
+    <link rel="icon" href="brain-solid.svg">
+</head>
+<body>
+    <!-- Navigation (Consistent with main site) -->
+    <header class="navbar">
+        <div class="container">
+            <a href="AI.html" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AIStudyNotes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="AI.html">Home</a>
+                <a href="AI.html#features">Features</a>
+                <a href="AI.html#about">About</a>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sign Up Form Section -->
+    <main class="signup-section">
+        <div class="container">
+            <div class="signup-card">
+                <!-- Left Column: Form -->
+                <div class="signup-form">
+                    <h1>Create Your <span class="gradient-text">Account</span></h1>
+                    <p class="subtitle">Join to boost your learning and improve the subjects</p>
+                    
+                    <!-- Update the form tag -->
+                    <form id="signup-form" action="/signup" method="POST">
+                        <!-- Name Field -->
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Terms Checkbox -->
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-primary btn-block">
+                            <i class="fas fa-rocket"></i> Get Started
+                        </button>
+
+                        <!-- Divider -->
+                        <div class="divider">
+                            <span>or continue with</span>
+                        </div>
+
+                        <!-- Social Login -->
+                        <div class="social-login">
+                            <button type="button" class="social-btn google">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button type="button" class="social-btn github">
+                                <i class="fab fa-github"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Column: Benefits -->
+                <div class="signup-benefits">
+                    <h3>Why Join Us?</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-check-circle" style="color: var(--neon-green);"></i>
+                            <span>AI-powered note generation</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle" style="color: var(--electric-pink);"></i>
+                            <span>Personalized study analytics</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle" style="color: var(--cyan-glow);"></i>
+                            <span>24/7 access across devices</span>
+                        </li>
+                    </ul>
+                    <div class="benefits-image">
+                        <img src="https://via.placeholder.com/400x300/1E1F36/FFFFFF?text=AI+Learning" alt="AI Learning Benefits">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>AIStudyNotes</span>
+                    </div>
+                    <p class="footer-tagline">Empowering students through intelligent learning tools</p>
+                </div>                    
+                <div class="link-group">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@aistudynotes.com</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Edu St, Learnville</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 AIStudyNotes. All rights reserved.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Signup.js"></script>
+</body>
+</html>

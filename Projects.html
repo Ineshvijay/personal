@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeToggle" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-indigo-500 text-white shadow-lg flex items-center justify-center text-xl">
+        <i id="darkModeIcon" class="fas fa-moon"></i>
+    </button>
+    
+    <!-- Floating Background Elements -->
+    <div id="ripples-container"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-section py-20 px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">My Creative <span class="text-indigo-600 dark:text-indigo-400">Projects</span></h1>
+            <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-3xl mx-auto">
+                A collection of my work showcasing creativity, innovation and technical skills. Each project tells a unique story.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#projects" class="px-6 py-3 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                    Explore Projects
+                </a>
+                <a href="#contact" class="px-6 py-3 border-2 border-indigo-600 text-indigo-600 dark:text-indigo-300 dark:border-indigo-300 rounded-full font-medium hover:bg-indigo-50 dark:hover:bg-slate-800 transition duration-300">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+        
+        <!-- Floating elements -->
+        <div class="absolute top-1/4 left-1/4 w-12 h-12 rounded-full bg-purple-300 opacity-20 floating" style="animation-delay: 0.5s;"></div>
+        <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-blue-300 opacity-20 floating" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-10 h-10 rounded-full bg-indigo-300 opacity-20 floating" style="animation-delay: 1.5s;"></div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col items-center mb-10">
+            <h2 class="text-3xl font-bold mb-6 text-center" id="projects">Featured Work</h2>
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button class="filter-btn px-4 py-2 rounded-full border border-indigo-600 text-indigo-600 dark:border-indigo-300 dark:text-indigo-300 active" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-indigo-600 text-indigo-600 dark:border-indigo-300 dark:text-indigo-300" data-filter="web">
+                    Web Applications
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-indigo-600 text-indigo-600 dark:border-indigo-300 dark:text-indigo-300" data-filter="mobile">
+                    Mobile Apps
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-indigo-600 text-indigo-600 dark:border-indigo-300 dark:text-indigo-300" data-filter="design">
+                    UI/UX Design
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-indigo-600 text-indigo-600 dark:border-indigo-300 dark:text-indigo-300" data-filter="ai">
+                    AI Projects
+                </button>
+            </div>
+        </div>
+        
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-container">
+            <!-- Project 1 -->
+            <div class="project-card" data-categories="web">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                            <span class="project-tag">Web App</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="font-bold text-xl mb-2">E-Commerce Platform</h3>
+                            <p class="text-slate-600 dark:text-slate-300">A full-featured online store with cart, payment processing and admin dashboard.</p>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="font-bold text-xl mb-4 text-center">E-Commerce Platform</h3>
+                        <p class="text-sm mb-4">Built with React, Node.js, and MongoDB. Features include real-time inventory, user authentication, and analytics.</p>
+                        <div class="mb-4">
+                            <span class="tech-icon"><i class="fab fa-react"></i></span>
+                            <span class="tech-icon"><i class="fab fa-node-js"></i></span>
+                            <span class="tech-icon"><i class="fas fa-database"></i></span>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="px-4 py-2 bg-white text-indigo-600 rounded-full text-sm font-medium">Live Demo</a>
+                            <a href="#" class="px-4 py-2 border border-white text-white rounded-full text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card" data-categories="mobile,design">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1512941937669-90cbf3b5d33c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                            <span class="project-tag">Mobile App</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="font-bold text-xl mb-2">Fitness Tracker</h3>
+                            <p class="text-slate-600 dark:text-slate-300">Health monitoring app with workout plans, nutrition tracking and progress analytics.</p>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="font-bold text-xl mb-4 text-center">Fitness Tracker</h3>
+                        <p class="text-sm mb-4">Developed with Flutter and Firebase. Includes step counting, workout logging, and nutrition tracking.</p>
+                        <div class="mb-4">
+                            <span class="tech-icon"><i class="fas fa-mobile-alt"></i></span>
+                            <span class="tech-icon"><i class="fab fa-fire"></i></span>
+                            <span class="tech-icon"><i class="fas fa-heartbeat"></i></span>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="px-4 py-2 bg-white text-indigo-600 rounded-full text-sm font-medium">App Store</a>
+                            <a href="#" class="px-4 py-2 border border-white text-white rounded-full text-sm font-medium">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card" data-categories="ai,web">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1639762681057-408e52192e55?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');">
+                            <span class="project-tag">AI Application</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="font-bold text-xl mb-2">ChatGPT Clone</h3>
+                            <p class="text-slate-600 dark:text-slate-300">Custom AI chatbot with context memory and personalized responses.</p>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="font-bold text-xl mb-4 text-center">ChatGPT Clone</h3>
+                        <p class="text-sm mb-4">Powered by GPT-4 API with custom fine-tuning. Features conversation history and document upload.</p>
+                        <div class="mb-4">
+                            <span class="tech-icon"><i class="fas fa-robot"></i></span>
+                            <span class="tech-icon"><i class="fab fa-python"></i></span>
+                            <span class="tech-icon"><i class="fas fa-brain"></i></span>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="px-4 py-2 bg-white text-indigo-600 rounded-full text-sm font-medium">Try It Out</a>
+                            <a href="#" class="px-4 py-2 border border-white text-white rounded-full text-sm font-medium">View Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 4 -->
+            <div class="project-card" data-categories="design">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                            <span class="project-tag">UI/UX Design</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="font-bold text-xl mb-2">Banking Dashboard</h3>
+                            <p class="text-slate-600 dark:text-slate-300">Modern banking interface with transaction history and financial insights.</p>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3 class="font-bold text-xl mb-4 text-center">Banking Dashboard</h3>
+                        <p class="text-sm mb-4">Designed in Figma with interactive prototypes. Features data visualization and dark mode.</p>
+                        <div class="mb-4">
+                            <span class="tech-icon"><i class="fab fa-figma"></i></span>
+                            <span class="tech-icon"><i class="fas fa-chart-line"></i></span>
+                            <span class="tech-icon"><i class="fas fa-palette"></i></span>
+                        </div>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="px-4 py-2 bg-white text-indigo-600 rounded-full text-sm font-medium">View Prototype</a>
+                            <a href="#" class="px-4 py-2 border border-white text-white rounded-full text-sm font-medium">Case Study</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>                         
+<script>
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove the active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add the active class to the clicked button
+            button.classList.add('active');
+
+            const filter = button.getAttribute('data-filter');
+
+            projectCards.forEach(card => {
+                if (filter === 'all' || card.dataset.categories.includes(filter)) {
+                    card.style.display = 'block'; // Show matching cards
+                } else {
+                    card.style.display = 'none'; // Hide non-matching cards
+                }
+            });
+        });
+    });
+
+    // Dark Mode Toggle
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const darkModeIcon = document.getElementById('darkModeIcon');
+    const body = document.body;
+
+    darkModeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark'); // Toggle dark class on body
+        // Change the icon based on the current mode
+        if (body.classList.contains('dark')) {
+            darkModeIcon.classList.remove('fa-moon');
+            darkModeIcon.classList.add('fa-sun');
+        } else {
+            darkModeIcon.classList.remove('fa-sun');
+            darkModeIcon.classList.add('fa-moon');
+        }
+    });
+</script>
+</body>
+</html>     

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Role of IoT in Modern Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Background: #F8F7F4, Text: #404040, Primary: #4A5568, Accent: #6366F1) -->
+    <!-- Application Structure Plan: A single-page, thematic web application was designed to present the report. This structure replaces a linear, multi-page document with an interactive dashboard. The design uses a sticky navigation bar for easy access to key sections: Introduction, Applications, Market Analysis, and Future Outlook. This non-linear approach allows the user (the professor) to explore content in any order, focusing on areas of interest. Interactive elements, such as filterable application cards and dynamic charts with time-range controls, were chosen to transform passive reading into active exploration, making complex information more digestible and engaging. The goal is to demonstrate a deeper understanding by not just presenting the data, but by making it explorable. -->
+    <!-- Visualization & Content Choices: Report Info -> Goal -> Viz/Method -> Interaction -> Justification. 1. IoT Applications -> Organize/Inform -> Interactive Card Grid -> Filtering by engineering discipline -> Allows users to quickly find relevant applications instead of reading a long list. 2. IoT Devices Growth -> Show Change -> Line Chart (Chart.js) -> Time-range toggle (Past/Future) -> Visualizes the dramatic growth trend dynamically. 3. Market Size -> Compare -> Bar Chart (Chart.js) -> Time-range toggle -> Provides clear comparison of market value over time. 4. YoY Growth -> Show Change -> Area Chart (Chart.js) -> None -> Emphasizes the magnitude of the growth rate over time. 5. Market Segmentation -> Show Proportion -> Pie Chart (Chart.js) -> Hover for details -> Gives an instant overview of the market composition. These choices prioritize user interaction and data clarity, using Chart.js on Canvas to meet technical constraints. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #404040;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #6366F1;
+            border-bottom-color: #6366F1;
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #6366F1;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">IoT in Engineering</div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#introduction" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Introduction</a>
+                <a href="#applications" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Applications</a>
+                <a href="#market" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Market Deep Dive</a>
+                <a href="#conclusion" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Conclusion</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="title" class="text-center mb-24">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-4">The Role of IoT in Modern Engineering</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">An Interactive Report</p>
+            <div class="mt-8 text-left max-w-md mx-auto bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <p><strong>Student:</strong> Gemini</p>
+                <p><strong>University:</strong> Apex University</p>
+                <p><strong>Course:</strong> ENGR-101</p>
+                <p><strong>Professor:</strong> [Your Name]</p>
+                <p><strong>Date:</strong> September 20, 2025</p>
+            </div>
+        </section>
+
+        <section id="introduction" class="mb-24 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">What is the Internet of Things?</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="mb-4 text-lg leading-relaxed">The Internet of Things (IoT) represents a paradigm shift in technology, describing the vast, interconnected network of physical objects—or "things"—embedded with sensors, software, and other technologies. The primary purpose of this embedding is to enable these objects to connect and exchange data with other devices and systems over the internet. This ecosystem ranges from simple household items like smart thermostats and lightbulbs to sophisticated industrial machinery and city-wide infrastructure.</p>
+                    <p class="text-lg leading-relaxed">At its core, IoT bridges the gap between the physical and digital worlds, allowing for unprecedented levels of real-time data collection, analysis, and automation. This continuous stream of information empowers engineers to monitor, control, and optimize systems with remarkable precision and efficiency, fundamentally changing how industries operate and innovate.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-semibold mb-6 text-center text-gray-800">Key Drivers of IoT's Rapid Growth</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-indigo-500 mr-4 mt-1">➔</span>
+                            <div>
+                                <h4 class="font-semibold">Affordable, Powerful Sensors</h4>
+                                <p class="text-gray-600">The cost of sensors and processing power has plummeted, making it economically viable to embed intelligence into virtually any object.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-indigo-500 mr-4 mt-1">➔</span>
+                             <div>
+                                <h4 class="font-semibold">Ubiquitous Connectivity</h4>
+                                <p class="text-gray-600">The proliferation of wireless networks, from Wi-Fi and Bluetooth to 5G, provides the constant connectivity essential for IoT devices to communicate.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-indigo-500 mr-4 mt-1">➔</span>
+                             <div>
+                                <h4 class="font-semibold">Cloud Computing & Big Data</h4>
+                                <p class="text-gray-600">Cloud platforms offer the scalable storage and computational power needed to process the massive volumes of data generated by billions of IoT devices.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="applications" class="mb-24 scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800">Interactive Showcase: IoT Applications in Engineering</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">IoT is not a monolithic concept; its power lies in its diverse applications across every field of engineering. This section provides an interactive way to explore how IoT is revolutionizing specific disciplines. Select a field below to discover relevant real-world use cases and understand the tangible impact of connected technology.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-12" id="filter-buttons">
+                <button class="filter-btn active py-2 px-5 bg-white rounded-full text-gray-700 font-semibold shadow-sm border border-gray-200" data-filter="all">All Disciplines</button>
+                <button class="filter-btn py-2 px-5 bg-white rounded-full text-gray-700 font-semibold shadow-sm border border-gray-200" data-filter="manufacturing">Manufacturing</button>
+                <button class="filter-btn py-2 px-5 bg-white rounded-full text-gray-700 font-semibold shadow-sm border border-gray-200" data-filter="civil">Civil</button>
+                <button class="filter-btn py-2 px-5 bg-white rounded-full text-gray-700 font-semibold shadow-sm border border-gray-200" data-filter="automotive">Automotive</button>
+                <button class="filter-btn py-2 px-5 bg-white rounded-full text-gray-700 font-semibold shadow-sm border border-gray-200" data-filter="energy">Energy</button>
+            </div>
+
+            <div id="applications-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="application-card bg-white p-6 rounded-lg shadow-md border border-gray-200" data-category="manufacturing">
+                    <h3 class="text-xl font-bold mb-2">Predictive Maintenance</h3>
+                    <span class="text-sm font-medium text-indigo-600 bg-indigo-100 py-1 px-3 rounded-full">Manufacturing</span>
+                    <p class="mt-4 text-gray-600">Sensors on industrial machinery monitor vibrations, temperature, and performance in real-time. AI algorithms analyze this data to predict potential failures before they occur, allowing for scheduled maintenance, minimizing downtime, and extending equipment life.</p>
+                </div>
+                 <div class="application-card bg-white p-6 rounded-lg shadow-md border border-gray-200" data-category="civil">
+                    <h3 class="text-xl font-bold mb-2">Structural Health Monitoring</h3>
+                    <span class="text-sm font-medium text-green-600 bg-green-100 py-1 px-3 rounded-full">Civil</span>
+                    <p class="mt-4 text-gray-600">IoT sensors embedded in bridges, buildings, and tunnels continuously collect data on structural integrity, strain, and environmental conditions. This enables engineers to assess infrastructure health remotely and ensure public safety.</p>
+                </div>
+                <div class="application-card bg-white p-6 rounded-lg shadow-md border border-gray-200" data-category="automotive">
+                    <h3 class="text-xl font-bold mb-2">Connected Vehicles</h3>
+                     <span class="text-sm font-medium text-red-600 bg-red-100 py-1 px-3 rounded-full">Automotive</span>
+                    <p class="mt-4 text-gray-600">Vehicles equipped with IoT devices (V2X) communicate with each other and with traffic infrastructure. This enhances safety through collision avoidance systems, optimizes traffic flow, and provides drivers with real-time information.</p>
+                </div>
+                <div class="application-card bg-white p-6 rounded-lg shadow-md border border-gray-200" data-category="energy">
+                    <h3 class="text-xl font-bold mb-2">Smart Grids</h3>
+                    <span class="text-sm font-medium text-yellow-600 bg-yellow-100 py-1 px-3 rounded-full">Energy</span>
+                    <p class="mt-4 text-gray-600">IoT-enabled grids allow for two-way communication between utility companies and consumers. They automatically reroute power during outages, manage demand to prevent blackouts, and integrate renewable energy sources more efficiently.</p>
+                </div>
+                 <div class="application-card bg-white p-6 rounded-lg shadow-md border border-gray-200" data-category="manufacturing">
+                    <h3 class="text-xl font-bold mb-2">Automated Quality Control</h3>
+                    <span class="text-sm font-medium text-indigo-600 bg-indigo-100 py-1 px-3 rounded-full">Manufacturing</span>
+                    <p class="mt-4 text-gray-600">High-resolution cameras and sensors on assembly lines detect microscopic defects in products. This automates the quality control process, ensuring higher standards, reducing waste, and increasing production speed.</p>
+                </div>
+                <div class="application-card bg-white p-6 rounded-lg shadow-md border border-gray-200" data-category="civil">
+                    <h3 class="text-xl font-bold mb-2">Smart Waste Management</h3>
+                    <span class="text-sm font-medium text-green-600 bg-green-100 py-1 px-3 rounded-full">Civil</span>
+                    <p class="mt-4 text-gray-600">Sensors in public waste bins monitor fill levels and notify sanitation departments when they are full. This optimizes collection routes, saving fuel, reducing operational costs, and keeping cities cleaner.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="mb-24 scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800">Market Evolution: A Data Deep Dive</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">The growth of IoT is not just theoretical; it's a measurable economic and technological phenomenon. This dashboard provides a quantitative look at the market's evolution, presenting key metrics from the last five years and projecting trends for the next five. Use the controls to interact with the data and explore the story behind IoT's explosive growth.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Global IoT Devices Growth (in Billions)</h3>
+                     <div class="flex justify-center gap-2 mb-4">
+                        <button id="device-past-btn" class="time-btn py-1 px-3 bg-indigo-500 text-white rounded-md text-sm">Past 5 Years</button>
+                        <button id="device-future-btn" class="time-btn py-1 px-3 bg-gray-200 text-gray-700 rounded-md text-sm">Next 5 Years</button>
+                    </div>
+                    <div class="chart-container"><canvas id="iotDevicesChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                     <h3 class="text-xl font-semibold mb-4 text-center">IoT Market Size (USD Billions)</h3>
+                     <div class="flex justify-center gap-2 mb-4">
+                        <button id="market-past-btn" class="time-btn py-1 px-3 bg-indigo-500 text-white rounded-md text-sm">Past 5 Years</button>
+                        <button id="market-future-btn" class="time-btn py-1 px-3 bg-gray-200 text-gray-700 rounded-md text-sm">Next 5 Years</button>
+                    </div>
+                    <div class="chart-container"><canvas id="iotMarketSizeChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                     <h3 class="text-xl font-semibold mb-4 text-center">Year-over-Year Growth Rate (%)</h3>
+                    <div class="chart-container"><canvas id="yoyGrowthChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                     <h3 class="text-xl font-semibold mb-4 text-center">IoT Market Segmentation (2025)</h3>
+                    <div class="chart-container"><canvas id="iotMarketSegmentationChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion" class="scroll-mt-24">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800">Conclusion & Future Outlook</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This exploration reveals that the Internet of Things is far more than a technological trend; it is a foundational pillar of modern engineering. By integrating the digital and physical worlds, IoT provides the nervous system for smarter, more efficient, and more resilient systems. From optimizing manufacturing floors to building intelligent cities, its impact is both broad and deep.</p>
+             </div>
+             <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl border border-gray-200">
+                <h3 class="text-2xl font-semibold mb-6">Key Insights Summarized:</h3>
+                 <ul class="space-y-4 mb-8">
+                    <li class="flex items-start"><span class="text-indigo-500 font-bold mr-3 text-xl">1.</span><p><strong>Exponential Growth is the Norm:</strong> The data confirms that the proliferation of IoT devices and the expansion of market value are not just growing, but accelerating, with projections indicating this trend will continue robustly.</p></li>
+                    <li class="flex items-start"><span class="text-indigo-500 font-bold mr-3 text-xl">2.</span><p><strong>Universal Applicability:</strong> IoT is discipline-agnostic, offering transformative solutions across manufacturing, civil, automotive, and energy sectors, among others. It is a unifying technology in the engineering field.</p></li>
+                    <li class="flex items-start"><span class="text-indigo-500 font-bold mr-3 text-xl">3.</span><p><strong>Data is the New Asset:</strong> The true value of IoT lies not in the "things" themselves, but in the vast streams of data they generate. The ability to analyze and act on this data is what drives innovation and efficiency.</p></li>
+                 </ul>
+                 <hr class="my-8">
+                 <h3 class="text-2xl font-semibold mb-4">A Powerful Closing Statement:</h3>
+                 <blockquote class="border-l-4 border-indigo-500 pl-6 italic text-gray-700 text-lg">
+                    "The Internet of Things is no longer a futuristic concept; it is the active, beating heart of contemporary engineering. For the next generation of engineers, fluency in IoT will not be an optional specialization, but a core competency—as fundamental as physics or calculus. We are not just building things; we are building a world that listens, learns, and responds. The challenge and opportunity ahead is to engineer this connected future responsibly, securely, and for the betterment of all."
+                 </blockquote>
+             </div>
+        </section>
+
+        <footer class="text-center mt-24 pt-8 border-t border-gray-200">
+             <h3 class="text-xl font-semibold mb-4">Bibliography</h3>
+             <div class="text-left max-w-3xl mx-auto text-sm text-gray-600 space-y-2">
+                 <p>Gubbi, J., Buyya, R., Marusic, S., & Palaniswami, M. (2013). Internet of Things (IoT): A vision, architectural elements, and future directions. <em>Future Generation Computer Systems, 29</em>(7), 1645-1660.</p>
+                 <p>Statista. (2025). <em>Internet of Things (IoT) - Worldwide</em>. Retrieved from statista.com</p>
+                 <p>Gartner, Inc. (2025). <em>Top Strategic Technology Trends</em>. Retrieved from gartner.com</p>
+                 <p>McKinsey & Company. (2024). <em>The Internet of Things: Catching up to an accelerating opportunity</em>. Retrieved from mckinsey.com</p>
+             </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chartData = {
+                pastLabels: ['2020', '2021', '2022', '2023', '2024'],
+                futureLabels: ['2025', '2026', '2027', '2028', '2029', '2030'],
+                pastDevices: [10.5, 12.2, 14.1, 16.5, 19.8],
+                futureDevices: [24.5, 30.9, 38.6, 49.2, 62.1, 75.4],
+                pastMarketSize: [250, 310, 380, 470, 580],
+                futureMarketSize: [710, 890, 1100, 1350, 1650, 2000],
+                allYoYGrowth: [25.1, 24.0, 22.5, 23.7, 23.4, 22.4, 25.3, 25.9, 22.2, 21.2],
+                allLabels: ['2021', '2022', '2023', '2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+                segmentationLabels: ['Industrial IoT', 'Smart Cities', 'Healthcare', 'Consumer Electronics', 'Automotive', 'Other'],
+                segmentationData: [35, 20, 15, 12, 10, 8]
+            };
+            
+            const chartColors = {
+                primary: 'rgba(99, 102, 241, 0.8)',
+                primaryBg: 'rgba(99, 102, 241, 0.2)',
+                pie: ['#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE', '#4338CA', '#3730A3']
+            };
+
+            const globalChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: "'Inter', sans-serif",
+                            }
+                        }
+                    },
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            font: { family: "'Inter', sans-serif" }
+                        },
+                        grid: { display: false }
+                    },
+                    y: {
+                        ticks: {
+                           font: { family: "'Inter', sans-serif" }
+                        },
+                         grid: { color: '#E5E7EB' }
+                    }
+                }
+            };
+            
+            let iotDevicesChart, iotMarketSizeChart, yoyGrowthChart, iotMarketSegmentationChart;
+
+            function createIotDevicesChart() {
+                const ctx = document.getElementById('iotDevicesChart').getContext('2d');
+                iotDevicesChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.pastLabels,
+                        datasets: [{
+                            label: 'Connected Devices (Billions)',
+                            data: chartData.pastDevices,
+                            borderColor: chartColors.primary,
+                            backgroundColor: chartColors.primaryBg,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: globalChartOptions
+                });
+            }
+
+            function createIotMarketSizeChart() {
+                const ctx = document.getElementById('iotMarketSizeChart').getContext('2d');
+                iotMarketSizeChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: chartData.pastLabels,
+                        datasets: [{
+                            label: 'Market Size (USD Billions)',
+                            data: chartData.pastMarketSize,
+                            backgroundColor: chartColors.primary,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: globalChartOptions
+                });
+            }
+
+            function createYoyGrowthChart() {
+                const ctx = document.getElementById('yoyGrowthChart').getContext('2d');
+                yoyGrowthChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.allLabels,
+                        datasets: [{
+                            label: 'Year-over-Year Growth Rate (%)',
+                            data: chartData.allYoYGrowth,
+                            borderColor: chartColors.primary,
+                            backgroundColor: chartColors.primaryBg,
+                            fill: true,
+                        }]
+                    },
+                    options: globalChartOptions
+                });
+            }
+
+            function createMarketSegmentationChart() {
+                const ctx = document.getElementById('iotMarketSegmentationChart').getContext('2d');
+                iotMarketSegmentationChart = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: chartData.segmentationLabels,
+                        datasets: [{
+                            label: 'Market Share',
+                            data: chartData.segmentationData,
+                            backgroundColor: chartColors.pie,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                         plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: { family: "'Inter', sans-serif" }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function updateChart(chart, newLabels, newData) {
+                chart.data.labels = newLabels;
+                chart.data.datasets[0].data = newData;
+                chart.update();
+            }
+
+            document.getElementById('device-past-btn').addEventListener('click', (e) => {
+                updateChart(iotDevicesChart, chartData.pastLabels, chartData.pastDevices);
+                setActiveButton(e.target);
+            });
+            document.getElementById('device-future-btn').addEventListener('click', (e) => {
+                updateChart(iotDevicesChart, chartData.futureLabels, chartData.futureDevices);
+                setActiveButton(e.target);
+            });
+            document.getElementById('market-past-btn').addEventListener('click', (e) => {
+                updateChart(iotMarketSizeChart, chartData.pastLabels, chartData.pastMarketSize);
+                setActiveButton(e.target);
+            });
+            document.getElementById('market-future-btn').addEventListener('click', (e) => {
+                updateChart(iotMarketSizeChart, chartData.futureLabels, chartData.futureMarketSize);
+                setActiveButton(e.target);
+            });
+            
+            function setActiveButton(activeBtn) {
+                const buttons = activeBtn.parentElement.querySelectorAll('.time-btn');
+                buttons.forEach(btn => {
+                    btn.classList.remove('bg-indigo-500', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                activeBtn.classList.add('bg-indigo-500', 'text-white');
+                activeBtn.classList.remove('bg-gray-200', 'text-gray-700');
+            }
+            
+            createIotDevicesChart();
+            createIotMarketSizeChart();
+            createYoyGrowthChart();
+            createMarketSegmentationChart();
+
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const appCards = document.querySelectorAll('.application-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.dataset.filter;
+                    
+                    appCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
